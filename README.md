@@ -28,25 +28,9 @@ The main objective of this project is to help reduce accidents caused by driver 
 
 ## 4. System Architecture
 
-The system follows a sequence of operations to detect driver drowsiness.
+The following diagram illustrates the overall workflow of the Driver Drowsiness Detection System.
 
-```mermaid
-flowchart TD
-    A[Start Application] --> B[Capture Video Using Webcam]
-    B --> C[Resize Video Frame]
-    C --> D[Detect Face Using Dlib]
-    D --> E[Detect 68 Facial Landmarks]
-    E --> F[Extract Eye Coordinates]
-    F --> G[Calculate Eye Aspect Ratio EAR]
-    G --> H{EAR Below Threshold?}
-    H -- Yes --> I[Increment Frame Counter]
-    H -- No --> J[Reset Frame Counter]
-    I --> K{Counter Reaches Limit?}
-    K -- Yes --> L[Play Audio Alert]
-    K -- No --> B
-    L --> B
-    J --> B
-```
+<img width="800" height="650" alt="image" src="https://github.com/user-attachments/assets/289c327f-2b1c-40cc-ae36-4e6579cc31ca" />
 
 ## 5. Working Principle
 
@@ -70,14 +54,13 @@ The system extracts six landmark points from each eye and calculates the Eye Asp
 
 The EAR formula is:
 
-\[
-EAR = \frac{\|p_2-p_6\|+\|p_3-p_5\|}{2\|p_1-p_4\|}
-\]
+<img width="204" height="56" alt="image" src="https://github.com/user-attachments/assets/ae368eb0-5b69-4b58-805f-064de5e93b6a" />
+
 
 Where:
 
-- \(p_1\) and \(p_4\) represent the horizontal eye endpoints.
-- \(p_2, p_3, p_5, p_6\) represent the vertical eye landmark points.
+- p1 and p4 represent the horizontal eye endpoints.
+- p2, p3, p5, p6 represent the vertical eye landmark points.
 
 When the eyes are open, the EAR value is generally higher. When the eyes close, the EAR value decreases.
 
@@ -188,7 +171,13 @@ The system can be tested under different eye conditions:
 - **Eyes Closed Briefly:** The system checks the EAR value and monitors the number of consecutive frames.
 - **Eyes Closed for Multiple Frames:** When the eye closure continues for the specified number of frames, the system triggers an audio alert.
 
-## 11. Advantages
+## 11.Output Screenshots
+
+<img width="339" height="275" alt="open" src="https://github.com/user-attachments/assets/9c893308-52f1-480c-a811-f380eded7dcb" />
+
+<img width="335" height="273" alt="close" src="https://github.com/user-attachments/assets/e65b42ff-61af-49ad-b546-93ddea874655" />
+
+## 12. Advantages
 
 - Provides real-time monitoring of driver eye movements.
 - Uses facial landmark detection for eye monitoring.
@@ -196,7 +185,7 @@ The system can be tested under different eye conditions:
 - Uses a webcam for video input.
 - Demonstrates the practical application of computer vision and image processing.
 
-## 12. Limitations
+## 13. Limitations
 
 - Requires a working webcam.
 - Detection accuracy may be affected by lighting conditions and camera positioning.
@@ -204,7 +193,7 @@ The system can be tested under different eye conditions:
 - The system monitors eye closure and does not directly measure the driver's actual fatigue level.
 - The included Dlib wheel is specific to Windows 64-bit and Python 3.13.
 
-## 13. Future Enhancements
+## 14. Future Enhancements
 
 - Improve detection under different lighting conditions.
 - Include yawning detection to identify additional signs of drowsiness.
@@ -212,13 +201,13 @@ The system can be tested under different eye conditions:
 - Improve the alert mechanism.
 - Develop a more comprehensive driver monitoring system.
 
-## 14. Conclusion
+## 15. Conclusion
 
 The Driver Drowsiness Detection System demonstrates how computer vision and facial landmark detection can be used to monitor driver eye movements in real time.
 
 By calculating the Eye Aspect Ratio and identifying prolonged eye closure, the system detects possible drowsiness and generates an audio alert. This project provides practical experience in Python programming, OpenCV, Dlib, image processing, and real-time computer vision applications.
 
-## 15. Author
+## 16. Author
 
 **Developed by:** Peddanolla Layasree
 
